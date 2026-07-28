@@ -19,7 +19,7 @@ spec:
      spec:
       containers:
          - name: nginx
-           image: nginx:v1
+           image: heyrohhh/nginx:v5
            imagePullPolicy: Always
            ports:
             - containerPort: 80
