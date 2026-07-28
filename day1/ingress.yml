@@ -7,7 +7,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-   - host: nginx.try.com
+   - host: test.com
      http:
        paths:
         - path: /
