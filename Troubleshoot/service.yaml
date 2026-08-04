@@ -1,18 +1,16 @@
-# service.yaml
-
 apiVersion: v1
 kind: Service
 
 metadata:
-  name: payment-api-service
+  name: order-api-service
 
 spec:
   selector:
-    app: payment
+    app: order-api
 
   ports:
     - protocol: TCP
       port: 80
-      targetPort: 8080
+      targetPort: 8081
 
   type: ClusterIP

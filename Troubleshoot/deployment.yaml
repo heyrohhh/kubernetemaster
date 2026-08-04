@@ -1,30 +1,46 @@
-# deployment.yaml
-
 apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: payment-api
+  name: order-api
 
 spec:
   replicas: 3
 
   selector:
     matchLabels:
-      app: payment-api
+      app: order-api
 
   template:
     metadata:
       labels:
-        app: payment-api
+        app: orders-api
 
     spec:
       containers:
-        - name: payment-api
-          image: myregistry/payment-api:1.2.0
+        - name: order-api
+          image: myregistry/order-api:2.1.0
 
           ports:
             - containerPort: 8080
+
+          env:
+            - name: DB_HOST
+              value: "postgres.database.svc.cluster.local"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
 
           resources:
             requests:
@@ -33,10 +49,3 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
-
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 80
-            initialDelaySeconds: 10
-            periodSeconds: 10

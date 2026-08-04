@@ -1,22 +1,21 @@
-# ingress.yaml
-
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 
 metadata:
-  name: payment-ingress
+  name: order-ingress
 
 spec:
   ingressClassName: nginx
 
   rules:
-    - host: payment.example.com
+    - host: orders.example.com
       http:
         paths:
           - path: /
             pathType: Prefix
+
             backend:
               service:
-                name: payment-api
+                name: order-api-service
                 port:
-                  number: 8080
+                  number: 80
