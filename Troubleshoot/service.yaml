@@ -1,0 +1,18 @@
+# service.yaml
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: payment-api-service
+
+spec:
+  selector:
+    app: payment
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+
+  type: ClusterIP
